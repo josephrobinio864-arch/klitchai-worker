@@ -1,0 +1,15 @@
+{
+  "name": "konsey-biznis",
+  "main": "worker.js",
+  "compatibility_date": "2025-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "klitchai-db",
+      "database_id": "23c6c3b6-893b-4d91-9a84-9d31feca8011"
+    }
+  ],
+  "ai": {
+    "binding": "AI"
+  }
+}
