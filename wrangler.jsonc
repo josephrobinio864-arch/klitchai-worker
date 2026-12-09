@@ -11,5 +11,11 @@
   ],
   "ai": {
     "binding": "AI"
-  }
+  },
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "4718e91275954c029931ecd87bbc9494"
+    }
+  ]
 }
