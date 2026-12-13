@@ -5,35 +5,35 @@ const LIMIT_IMAJ_PEYE = 10;
 const LIMIT_IMAJ_TOTAL = 40;
 
 function corsPou(request) {
-  const o = request.headers.get("Origin") || "";
-  const bon = /^https:\/\/klitchai[a-z0-9-]*\.josephrobinio864\.workers\.dev$/.test(o);
-  return {
-    "Access-Control-Allow-Origin": bon ? o : "https://klitchai-app.josephrobinio864.workers.dev",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Vary": "Origin"
-  };
+  const  o = request . headers . get ( "Origine" ) || "" ;
+  const  bon = /^https:\/\/klitchai[a-z0-9-]*\.josephrobinio864\.workers\.dev$/ . test ( o ) ;
+  retour  {
+    "Access-Control-Allow-Origin" : bon ? o : "https://klitchai-app.josephrobinio864.workers.dev" ,
+    "Access-Control-Allow-Methods" : "GET, POST, OPTIONS" ,
+    "Access-Control-Allow-Headers" : "Content-Type" ,
+    "Varier" : "Origine"
+  } ;
 }
 
-function alea(n) {
-  return Array.from(crypto.getRandomValues(new Uint8Array(n)))
-    .map(function (b) { return b.toString(16).padStart(2, "0"); })
-    .join("");
+fonction  alea ( n )  {
+  retourner  Array.from ( crypto.getRandomValues ( new Uint8Array ( n ) ) )​​​​ 
+    .map ( function ( b ) { return b.toString ( 16 ) .padStart ( 2 , " 0 " ) ; } )​​    
+    . rejoindre ( "" ) ;
 }
 
-async function hmacHex(env, tekst, n) {
-  const kle = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(env.ADMIN_KLE),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const s = await crypto.subtle.sign("HMAC", kle, new TextEncoder().encode(tekst));
-  return Array.from(new Uint8Array(s))
-    .slice(0, n)
-    .map(function (b) { return b.toString(16).padStart(2, "0"); })
-    .join("");
+ fonction  asynchrone hmacHex ( env , tekst , n )  {
+  const  kle = await  crypto.subtile.importKey (​​​​
+    "brut" ,
+    nouveau  TextEncoder ( ) . encode ( env.ADMIN_KLE ) ,​​
+    {  nom : "HMAC" , hachage : "SHA-256"  } ,
+    FAUX ,
+    [ "signe" ]
+  ) ;
+    sign"HMAC" encode)
+  retourner  Array.from ( new​​ Uint8Array)
+    tranche ( 0 , n )​
+    .map ( function ( b ) { return b.toString ( 16 ) .padStart ( 2 , " 0 " ) ; } )​​    toString)
+    . rejoindre ( "" )join)
 }
 
 function nimewoNet(t) {
